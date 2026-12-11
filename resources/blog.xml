@@ -1,6 +1,112 @@
 <?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
     <entry>
+        <title>Fusio 7.3 released</title>
+        <updated>2026-12-12T22:35:00Z</updated>
+        <summary>
+            This post announces the release of the next version 7.3
+        </summary>
+        <category term="fusio" />
+        <category term="announcement" />
+        <content type="html"><![CDATA[
+
+<p>We are happy to announce the release of Fusio 7.3.</p>
+
+<p>The following list covers the most important changes in this release:</p>
+
+<ul>
+    <li>
+        <b>Improved marketplace action integration</b>
+        <p>With this release we have improved the marketplace action integration, now at action create form a user can
+        select as source Local or the Marketplace. For Local a user sees all locally installed actions and for
+        Marketplace it is possible to browse all available actions on the marketplace.</p>
+        <div class="mt-4 mb-4 text-center">
+            <img src="/website/fusio-project.org/public/img/blog/fusio-7.3-released/marketplace-actions.png" alt="Marketplace actions" class="img-fluid">
+        </div>
+        <p>All official Fusio actions are developed openly at the <a href="https://github.com/apioo/fusio-marketplace-actions">Marketplace-Actions</a>
+        repository. If you like you can also contribute new actions or you can also easily register at the Marketplace
+        and publish actions under your account. Our idea is to build a marketplace where users can easily share and
+        distribute actions.</p>
+    </li>
+    <li>
+        <b>Added agent app</b>
+        <p>We have created a dedicated app which includes the agent chat user interface, with this app it is easy
+        possible to build public agents with Fusio for specific use cases.</p>
+    </li>
+    <li>
+        <b>Removed agent panel from account panel</b>
+        <p>We have removed the agent panel from the account panel since it is not always needed. If you need the agent
+        panel please use the dedicated agent app.</p>
+    </li>
+    <li>
+        <b>Added form app</b>
+        <p>We have added a small form app to easily use the Form feature which is available in Fusio.
+        Through this it is possible to create a form for any API endpoint i.e. to create new entries. Internally it is
+        based on <a href="https://jsonforms.io/">JSON Forms</a> so you can customize the design of the form.</p>
+        <div class="mt-4 mb-4 text-center">
+            <img src="/website/fusio-project.org/public//img/blog/fusio-7.3-released/forms-app.png" alt="Marketplace actions" class="img-fluid">
+        </div>
+    </li>
+    <li>
+        <b>Improved backend url design</b>
+        <p>We have moved several internal form related endpoints to a new <code>/capability</code> endpoint. This allows
+        now to use ids and names to identify an action s. <code>/action/:action_id</code>. Previosuly this was not possible
+        and a <code>~</code> prefix was used. This is now much cleaner and also easier understandable for agents.</p>
+        <ul>
+            <li>/action/list => /capability/action/list</li>
+            <li>/action/form => /capability/action/form</li>
+            <li>/agent/tools => /capability/agent/tools</li>
+            <li>/connection/list => /capability/connection/list</li>
+            <li>/connection/form => /capability/connection/form</li>
+            <li>/identity/list => /capability/identity/list</li>
+            <li>/identity/form => /capability/identity/form</li>
+            <li>/scope/categories => /capability/scope/categories</li>
+        </ul>
+    </li>
+    <li>
+        <b>Added log message panel</b>
+        <p>At the backend it is now possible to see all log messages which are logged inside an action.</p>
+    </li>
+    <li>
+        <b>Increase captcha difficulty</b>
+        <p>We have increased the captcha difficulty which should make it harder for bots to break our captcha system.</p>
+    </li>
+    <li>
+        <b>Updated mcp/sdk and symfony/ai</b>
+        <p>We have updated the <code>mcp/sdk</code> and <code>symfony/ai</code> package.</p>
+    </li>
+    <li>
+        <b>Deprecate PHP-Sandbox actions</b>
+        <p>The PHP-Sandbox actions are now deprecated and are no longer shown at the backend. Actions using those
+        classes will still work. We recommend to move to the <code>WorkerPHPLocal</code> action.</p>
+    </li>
+    <li>
+        <b>Improved agent introduction and schema</b>
+        <p>We have added many improvements to the agent introduction and schema.</p>
+    </li>
+    <li>
+        <b>Add cli snapshot command</b>
+        <p>We have added a snapshot command which is the reverse of the deploy command. Basically this command reads all
+        data from the database and writes the content into config files. You can then use the deploy command to insert
+        the content back to the database.</p>
+    </li>
+    <li>
+        <b>Added action validation</b>
+        <p>We have added a new endpoint <code>/capability/action/validate</code> which allows to validate an action config.
+        This is especially useful for an agent which tries to create an action using custom code. Through this it can
+        validate a config until it is clean and has no syntax errors.</p>
+    </li>
+</ul>
+
+<p>If you want to provide some feedback take a look at our GitHub <a href="https://github.com/apioo/fusio/discussions">discussions</a> or
+<a href="https://github.com/apioo/fusio/issues">issues</a> page.</p>
+
+<p>Best regards<br>
+Christoph</p>
+
+]]></content>
+    </entry>
+    <entry>
         <title>Fusio 7.2.1 released</title>
         <updated>2026-10-21T23:00:00Z</updated>
         <summary>
