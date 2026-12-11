@@ -2,101 +2,153 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <entry>
         <title>Fusio 7.3 released</title>
-        <updated>2026-12-12T22:35:00Z</updated>
+        <updated>2026-12-12T20:30:00Z</updated>
         <summary>
-            This post announces the release of the next version 7.3
+            Fusio 7.3 adds a marketplace action browser, new agent and form apps, agent tasks, action validation, log messages and a snapshot command
         </summary>
         <category term="fusio" />
         <category term="announcement" />
         <content type="html"><![CDATA[
 
-<p>We are happy to announce the release of Fusio 7.3.</p>
+<p>We are happy to announce the release of Fusio 7.3. This release focuses on three topics: it makes it easier to
+find and install actions, it adds new apps which you can use out of the box (an agent app and a form app), and it
+improves how AI agents work with Fusio, i.e. by validating actions and running longer tasks in the background.</p>
 
-<p>The following list covers the most important changes in this release:</p>
+<h2>Actions and the Marketplace</h2>
 
 <ul>
     <li>
         <b>Improved marketplace action integration</b>
-        <p>With this release we have improved the marketplace action integration, now at action create form a user can
-        select as source Local or the Marketplace. For Local a user sees all locally installed actions and for
-        Marketplace it is possible to browse all available actions on the marketplace.</p>
+        <p>Actions are the building blocks of Fusio, an action contains the business logic which is executed if an API
+        endpoint is called. When you create a new action, you can now choose the source: <i>Local</i> shows all actions which are
+        already installed on your instance, <i>Marketplace</i> lets you browse all actions which are available at the
+        marketplace. If you pick an action from the marketplace it is loaded directly, you no longer need to install
+        it manually first.</p>
         <div class="mt-4 mb-4 text-center">
-            <img src="/website/fusio-project.org/public/img/blog/fusio-7.3-released/marketplace-actions.png" alt="Marketplace actions" class="img-fluid">
+            <img src="/img/blog/fusio-7.3-released/marketplace-actions.png" alt="Marketplace actions" class="img-fluid">
         </div>
         <p>All official Fusio actions are developed openly at the <a href="https://github.com/apioo/fusio-marketplace-actions">Marketplace-Actions</a>
-        repository. If you like you can also contribute new actions or you can also easily register at the Marketplace
-        and publish actions under your account. Our idea is to build a marketplace where users can easily share and
-        distribute actions.</p>
+        repository. You can contribute new actions, or register at the Marketplace and publish actions under your own
+        account. Our idea is to build a marketplace where users can easily share and distribute actions.</p>
     </li>
     <li>
-        <b>Added agent app</b>
-        <p>We have created a dedicated app which includes the agent chat user interface, with this app it is easy
-        possible to build public agents with Fusio for specific use cases.</p>
+        <b>Deprecated PHP-Sandbox actions</b>
+        <p>The PHP-Sandbox actions are deprecated and no longer shown in the backend. Existing actions which use
+        them continue to work. For new actions we recommend the <code>WorkerPHPLocal</code> action.</p>
+    </li>
+</ul>
+
+<h2>New apps</h2>
+
+<ul>
+    <li>
+        <b>Agent app</b>
+        <p>Agents are AI assistants which you configure in Fusio, i.e. with specific instructions and tools. The new
+        dedicated agent app contains the chat user interface, so you can build public agents for a specific use case
+        and offer them to your users without giving them access to the backend.</p>
     </li>
     <li>
-        <b>Removed agent panel from account panel</b>
-        <p>We have removed the agent panel from the account panel since it is not always needed. If you need the agent
-        panel please use the dedicated agent app.</p>
+        <b>Removed agent panel from the account panel</b>
+        <p>Since not every installation needs the chat, the agent panel is no longer part of the account panel. If you
+        need it, please use the new agent app.</p>
     </li>
     <li>
-        <b>Added form app</b>
-        <p>We have added a small form app to easily use the Form feature which is available in Fusio.
-        Through this it is possible to create a form for any API endpoint i.e. to create new entries. Internally it is
-        based on <a href="https://jsonforms.io/">JSON Forms</a> so you can customize the design of the form.</p>
+        <b>Form app</b>
+        <p>Fusio can already describe a form for an API endpoint. The new form app renders such a form, so you can easily
+        create a user interface for any endpoint, i.e. to add new entries, without writing frontend code. Internally it is
+        based on <a href="https://jsonforms.io/">JSON Forms</a>, so you can customize the design of the form.</p>
         <div class="mt-4 mb-4 text-center">
-            <img src="/website/fusio-project.org/public//img/blog/fusio-7.3-released/forms-app.png" alt="Marketplace actions" class="img-fluid">
+            <img src="/img/blog/fusio-7.3-released/forms-app.png" alt="Form app" class="img-fluid">
         </div>
     </li>
+</ul>
+
+<h2>Agents</h2>
+
+<ul>
     <li>
-        <b>Improved backend url design</b>
-        <p>We have moved several internal form related endpoints to a new <code>/capability</code> endpoint. This allows
-        now to use ids and names to identify an action s. <code>/action/:action_id</code>. Previosuly this was not possible
-        and a <code>~</code> prefix was used. This is now much cleaner and also easier understandable for agents.</p>
-        <ul>
-            <li>/action/list => /capability/action/list</li>
-            <li>/action/form => /capability/action/form</li>
-            <li>/agent/tools => /capability/agent/tools</li>
-            <li>/connection/list => /capability/connection/list</li>
-            <li>/connection/form => /capability/connection/form</li>
-            <li>/identity/list => /capability/identity/list</li>
-            <li>/identity/form => /capability/identity/form</li>
-            <li>/scope/categories => /capability/scope/categories</li>
-        </ul>
+        <b>Agent tasks</b>
+        <p>An agent can now execute a longer running task in the background, i.e. design the actions, schemas,
+        database tables or seed data for your API. A task has a status and keeps track of every step, so you can
+        see what the agent did, or cancel it. Tasks are available through the backend API at <code>/agent/task</code>.</p>
     </li>
     <li>
-        <b>Added log message panel</b>
-        <p>At the backend it is now possible to see all log messages which are logged inside an action.</p>
-    </li>
-    <li>
-        <b>Increase captcha difficulty</b>
-        <p>We have increased the captcha difficulty which should make it harder for bots to break our captcha system.</p>
-    </li>
-    <li>
-        <b>Updated mcp/sdk and symfony/ai</b>
-        <p>We have updated the <code>mcp/sdk</code> and <code>symfony/ai</code> package.</p>
-    </li>
-    <li>
-        <b>Deprecate PHP-Sandbox actions</b>
-        <p>The PHP-Sandbox actions are now deprecated and are no longer shown at the backend. Actions using those
-        classes will still work. We recommend to move to the <code>WorkerPHPLocal</code> action.</p>
+        <b>Action validation</b>
+        <p>The new endpoint <code>/capability/action/validate</code> validates an action config without saving it. This is
+        especially useful for an agent which writes custom code for an action: it can validate the config repeatedly
+        until it has no errors.</p>
     </li>
     <li>
         <b>Improved agent introduction and schema</b>
-        <p>We have added many improvements to the agent introduction and schema.</p>
+        <p>We have improved the introduction which tells an agent how Fusio works, and the schema which describes the
+        tools. Agents make fewer mistakes and use the available tools more reliably. MCP prompts were replaced by
+        server instructions, and the <code>mcp/sdk</code> and <code>symfony/ai</code> packages were updated.</p>
     </li>
     <li>
-        <b>Add cli snapshot command</b>
-        <p>We have added a snapshot command which is the reverse of the deploy command. Basically this command reads all
-        data from the database and writes the content into config files. You can then use the deploy command to insert
-        the content back to the database.</p>
-    </li>
-    <li>
-        <b>Added action validation</b>
-        <p>We have added a new endpoint <code>/capability/action/validate</code> which allows to validate an action config.
-        This is especially useful for an agent which tries to create an action using custom code. Through this it can
-        validate a config until it is clean and has no syntax errors.</p>
+        <b>Removed temperature option</b>
+        <p>Modern models no longer support the <code>temperature</code> parameter, so we have removed it from the agent
+        configuration. For Anthropic agents a default value for <code>max_tokens</code> is now set.</p>
     </li>
 </ul>
+
+<h2>Backend and API</h2>
+
+<ul>
+    <li>
+        <b>Log message panel</b>
+        <p>Everything which is logged inside an action is now stored and can be viewed in the backend. This makes it
+        much easier to debug an action. The existing request log endpoints moved from <code>/log</code> to
+        <code>/log/request</code>.</p>
+    </li>
+    <li>
+        <b>Cleaner backend URLs</b>
+        <p>Internal endpoints which provide data for the backend forms were moved to a new <code>/capability</code> prefix.
+        Also you can now address an entity either by id or by name, i.e. <code>/action/:action_id</code>. Previously a name
+        required a <code>~</code> prefix, which is now deprecated. The new design is easier to understand, for humans and for agents.</p>
+        <ul>
+            <li><code>/action/list</code> => <code>/capability/action/list</code></li>
+            <li><code>/action/form</code> => <code>/capability/action/form</code></li>
+            <li><code>/agent/tools</code> => <code>/capability/agent/tools</code></li>
+            <li><code>/connection/list</code> => <code>/capability/connection/list</code></li>
+            <li><code>/connection/form</code> => <code>/capability/connection/form</code></li>
+            <li><code>/identity/list</code> => <code>/capability/identity/list</code></li>
+            <li><code>/identity/form</code> => <code>/capability/identity/form</code></li>
+            <li><code>/scope/categories</code> => <code>/capability/scope/categories</code></li>
+        </ul>
+        <p>If you have built your own client against the backend API, please adjust these URLs. Renamed operations keep
+        their scope assignments.</p>
+    </li>
+    <li>
+        <b>Test execution</b>
+        <p>It is now possible to execute a single test through the backend API.</p>
+    </li>
+</ul>
+
+<h2>CLI, security and requirements</h2>
+
+<ul>
+    <li>
+        <b>CLI snapshot command</b>
+        <p>The new <code>snapshot</code> command is the reverse of the <code>deploy</code> command. It reads all data from
+        the database and writes it into config files. You can later use <code>deploy</code> to write the content back
+        to a database, i.e. to move a configuration from a development to a production system or to keep it in Git.</p>
+    </li>
+    <li>
+        <b>Higher captcha difficulty</b>
+        <p>We have increased the captcha difficulty, which makes it harder for bots to solve it.</p>
+    </li>
+    <li>
+        <b>Webhook host blocking</b>
+        <p>Webhook URLs are now validated and blocked hosts are rejected.</p>
+    </li>
+    <li>
+        <b>PHP 8.6</b>
+        <p>Fusio is now tested against PHP 8.6.</p>
+    </li>
+</ul>
+
+<p><b>Upgrade note:</b> this release contains a database migration (new tables for agent tasks and log messages).
+Please run the migration after updating.</p>
 
 <p>If you want to provide some feedback take a look at our GitHub <a href="https://github.com/apioo/fusio/discussions">discussions</a> or
 <a href="https://github.com/apioo/fusio/issues">issues</a> page.</p>
