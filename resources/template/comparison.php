@@ -12,7 +12,7 @@
                     </div>
                     <h2 class="text-3xl font-black text-white mb-4">API Gateway</h2>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        An API gateway acts as a single entry point for clients to access backend services. Fusio provides all common gateway features: Routing, Auth, and Rate Limiting, but adds an advanced developer portal and SDK generator to simplify user onboarding.
+                        An API gateway is a single entry point to backend services. Fusio covers routing, authentication and rate limiting and also lets you implement endpoints. Dedicated gateways are usually faster and support more protocols.
                     </p>
                 </div>
                 <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -75,7 +75,7 @@
                     </div>
                     <h2 class="text-3xl font-black text-white mb-4">Backend as a Service</h2>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        Fusio is an open-source, self-hosted alternative to BaaS providers. It targets developers who prioritize data sovereignty and vendor independence, offering a simplified backend development experience without the constraints of a proprietary cloud.
+                        Backend as a service platforms provide database, authentication and storage for your own apps. Fusio is self-hosted and focuses on publishing APIs, it has no built-in realtime or file storage service.
                     </p>
                 </div>
                 <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -138,7 +138,7 @@
                     </div>
                     <h2 class="text-3xl font-black text-white mb-4">API Builder</h2>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        Fusio provides a generator to automatically create a complete API based on various databases. Unlike simple builders that only offer REST or GraphQL mirroring, Fusio allows you to customize each endpoint and inject additional business logic.
+                        API builders generate endpoints from a database. Fusio has such a generator too and lets you customize every endpoint, while specialized tools often offer richer querying.
                     </p>
                 </div>
                 <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -201,7 +201,7 @@
                     </div>
                     <h2 class="text-3xl font-black text-white mb-4">Headless CMS</h2>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        While a CMS manages display content, Fusio acts as a lightweight alternative for "Entity-First" development. It focuses on structured data and CRUD APIs rather than presentation management.
+                        A headless CMS is made for editors who manage content. Fusio has no editorial interface, it is made for developers who build APIs.
                     </p>
                 </div>
                 <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -264,7 +264,7 @@
                     </div>
                     <h2 class="text-3xl font-black text-white mb-4">API Framework</h2>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        Code-level frameworks leave governance and lifecycle management to you. Fusio bridges this gap by providing a repository-driven config that works with GIT, automating the repetitive "API Product" features like documentation and SDKs.
+                        Frameworks give you full control over code, but management features like developer onboarding and plans you build yourself. Fusio ships them, with less freedom in the architecture.
                     </p>
                 </div>
                 <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">

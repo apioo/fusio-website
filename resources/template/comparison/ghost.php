@@ -1,125 +1,55 @@
-<?php include(__DIR__ . '/../inc/header.php'); ?>
+<?php
 
-<?php include(__DIR__ . '/../inc/sub_header.php'); ?>
+$comparison = [
+    'name' => 'Ghost',
+    'summary' => 'Ghost is a publishing platform for blogs, newsletters and paid memberships with an API. Fusio is a tool to build and manage APIs. They rarely compete and are compared here for teams looking for an API backend for content.',
+    'rows' => [
+        'Type' => 'Publishing platform and headless CMS',
+        'License' => 'MIT',
+        'Built with' => 'Node.js',
+        'API styles' => 'REST Content API and Admin API',
+        'Data sources' => 'Posts, pages and members in MySQL',
+        'Custom logic' => 'Webhooks, integrations and themes',
+        'Access control' => 'API keys and member access levels',
+        'Developer portal' => 'No portal for API developers',
+        'Monetization' => 'Paid memberships and newsletters through Stripe',
+        'Client SDKs' => 'JavaScript libraries',
+        'AI agents' => 'Not a core feature',
+        'Hosting' => 'Self-hosted or Ghost(Pro)',
+    ],
+    'strengths' => [
+        'Excellent writing and publishing experience',
+        'Memberships, newsletters and SEO built in',
+        'Ready-made themes for websites',
+    ],
+    'fusio' => [
+        'Any data model, not limited to posts and pages',
+        'API management with scopes, rate limits and developer portal',
+    ],
+    'chooseThem' => [
+        'You run a blog, magazine or newsletter',
+        'You want to charge readers for content',
+        'Authors need a polished editor',
+    ],
+    'chooseFusio' => [
+        'Your data is not editorial content',
+        'You want to charge developers for API usage',
+        'You need custom endpoints and logic',
+    ],
+    'faq' => [
+        'Is Fusio a Ghost alternative?' => 'Not for publishing. If you need a blog or newsletter, use Ghost. Fusio is meant for custom APIs.',
+        'Do both support monetization?' => 'Yes, but differently. Ghost charges readers for memberships, Fusio charges API consumers through plans and points.',
+    ],
+    'sources' => [
+        'Ghost documentation' => 'https://docs.ghost.org',
+        'Ghost on GitHub' => 'https://github.com/TryGhost/Ghost',
+    ],
+    'related' => [
+        'strapi',
+        'directus',
+    ],
+];
 
-<section class="py-12 bg-slate-950/40">
-    <div class="container mx-auto px-6">
-        <div class="rounded-[2.5rem] bg-slate-900/40 border border-white/5 overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                    <tr class="bg-white/5 border-b border-white/10">
-                        <th class="p-8 text-[10px] font-black text-slate-500 uppercase tracking-widest">Platform Focus</th>
-                        <th class="p-8 text-[10px] font-black text-orange-500 uppercase tracking-widest text-center">Fusio (API Engine)</th>
-                        <th class="p-8 text-[10px] font-black text-slate-300 uppercase tracking-widest text-center">Ghost (Publishing)</th>
-                    </tr>
-                    </thead>
-                    <tbody class="text-sm text-slate-300">
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Primary Purpose</span>
-                            <span class="text-[11px] text-slate-500 italic">Core value proposition</span>
-                        </td>
-                        <td class="p-8 text-center text-emerald-400 italic">Build & Manage API Products</td>
-                        <td class="p-8 text-center text-orange-400 italic">Content Delivery & Memberships</td>
-                    </tr>
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Data Flexibility</span>
-                            <span class="text-[11px] text-slate-500 italic">Customizing the schema</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="px-3 py-1 bg-white/5 text-slate-400 rounded-full text-[10px] font-bold">Infinite (Define any Entity)</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-[10px] font-bold">Rigid (Posts, Pages, Authors)</span>
-                        </td>
-                    </tr>
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Backend Scripting</span>
-                            <span class="text-[11px] text-slate-500 italic">Custom server-side code</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="text-emerald-500 text-lg">●</span>
-                            <span class="block text-[10px] text-slate-500 mt-1 uppercase italic">Native PHP/JS/SQL Actions</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="text-slate-700 text-lg">○</span>
-                            <span class="block text-[10px] text-slate-500 mt-1 uppercase italic text-slate-600">Webhooks / External Logic</span>
-                        </td>
-                    </tr>
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Monetization Type</span>
-                            <span class="text-[11px] text-slate-500 italic">How you make money</span>
-                        </td>
-                        <td class="p-8 text-center font-mono text-xs">API Quotas & Usage Tiers</td>
-                        <td class="p-8 text-center font-mono text-xs font-bold text-orange-400">Paid Newsletter Subscriptions</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+$source = __FILE__;
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-24">
-            <div class="p-10 rounded-[2rem] bg-slate-900/20 border border-white/5">
-                <h3 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Choose Fusio if...</h3>
-                <ul class="space-y-4 text-sm text-slate-400">
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-orange-500 mt-1">→</span>
-                        "You need to build a specialized API that integrates various data sources and offers a portal for external developers."
-                    </li>
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-orange-500 mt-1">→</span>
-                        "Your project requires a flexible data model beyond simple posts and pages."
-                    </li>
-                </ul>
-            </div>
-            <div class="p-10 rounded-[2rem] bg-slate-900/20 border border-white/5">
-                <h3 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Choose Ghost if...</h3>
-                <ul class="space-y-4 text-sm text-slate-400">
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-slate-600 mt-1">→</span>
-                        "You are building a content-rich site (blog, magazine, newsletter) and need a top-tier authoring experience."
-                    </li>
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-slate-600 mt-1">→</span>
-                        "You want out-of-the-box support for memberships, paid tiers, and SEO without any manual configuration."
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="border-t border-white/5 bg-slate-950/40 py-6 group">
-    <div class="container mx-auto px-6">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-6">
-                <div class="flex items-center gap-3 px-3 py-1.5 rounded-md bg-white/[0.03] border border-white/5">
-                    <span class="text-[10px] font-black text-slate-600 uppercase tracking-widest">SHA1</span>
-                    <code class="text-[11px] font-mono font-bold text-slate-400">
-                        <?php echo sha1_file(__FILE__); ?>
-                    </code>
-                </div>
-            </div>
-            <div class="flex items-center gap-6">
-                <a href="https://github.com/apioo/fusio-website/blob/main/resources/template/comparison/<?php echo pathinfo(__FILE__, PATHINFO_BASENAME); ?>"
-                   class="group/link flex items-center gap-2 text-[10px] font-black text-slate-500 hover:text-orange-500 transition-colors uppercase tracking-widest">
-                    <svg class="w-3.5 h-3.5 opacity-50 group-hover/link:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    Improve this page
-                </a>
-                <div class="hidden sm:block w-1 h-1 rounded-full bg-white/10"></div>
-                <a href="https://github.com/apioo/fusio/issues"
-                   class="text-[10px] font-black text-slate-600 hover:text-white transition-colors uppercase tracking-widest">
-                    Report Issue
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<?php include(__DIR__ . '/../inc/footer.php'); ?>
+include(__DIR__ . '/../inc/comparison.php');

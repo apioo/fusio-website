@@ -1,129 +1,56 @@
-<?php include(__DIR__ . '/../inc/header.php'); ?>
+<?php
 
-<?php include(__DIR__ . '/../inc/sub_header.php'); ?>
+$comparison = [
+    'name' => 'PostgREST',
+    'summary' => 'PostgREST turns a PostgreSQL schema into a REST API. Fusio can also generate APIs from databases, but adds a management layer and lets you change every endpoint. PostgREST is smaller and faster, Fusio covers more of the API lifecycle.',
+    'rows' => [
+        'Type' => 'Server which exposes a database as REST API',
+        'License' => 'MIT',
+        'Built with' => 'Haskell',
+        'API styles' => 'REST with OpenAPI description',
+        'Data sources' => 'PostgreSQL',
+        'Custom logic' => 'SQL and database functions',
+        'Access control' => 'JWT with PostgreSQL roles and row level security',
+        'Developer portal' => 'Not included',
+        'Monetization' => 'Not included',
+        'Client SDKs' => 'Community client libraries',
+        'AI agents' => 'No built-in MCP server',
+        'Hosting' => 'Single binary or Docker, self-hosted',
+    ],
+    'strengths' => [
+        'Very low overhead and simple to operate',
+        'API follows the database schema without generation steps',
+        'Powerful filtering and row level security from PostgreSQL',
+    ],
+    'fusio' => [
+        'Supports MySQL, MariaDB, SQL Server and Oracle besides PostgreSQL',
+        'Custom logic outside the database, developer portal and monetization',
+    ],
+    'chooseThem' => [
+        'You use PostgreSQL and keep your logic in the database',
+        'You want the smallest possible layer with high performance',
+        'You do not need a developer portal or plans',
+    ],
+    'chooseFusio' => [
+        'You use another database or several of them',
+        'You need to call other services or run code in PHP, JavaScript or Python',
+        'You publish the API to external developers',
+    ],
+    'faq' => [
+        'Is Fusio faster than PostgREST?' => 'No. PostgREST is a thin, compiled layer and has much less overhead. Fusio does more per request, i.e. logging, scopes and rate limits.',
+        'Can Fusio generate CRUD endpoints like PostgREST?' => 'Yes, Fusio includes a generator for database tables, and Fusio Grid does this with a single command.',
+    ],
+    'sources' => [
+        'PostgREST documentation' => 'https://postgrest.org',
+        'PostgREST on GitHub' => 'https://github.com/PostgREST/postgrest',
+    ],
+    'related' => [
+        'hasura',
+        'supabase',
+        'dreamfactory',
+    ],
+];
 
-<section class="py-12 bg-slate-950/40">
-    <div class="container mx-auto px-6">
-        <div class="rounded-[2.5rem] bg-slate-900/40 border border-white/5 overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                    <tr class="bg-white/5 border-b border-white/10">
-                        <th class="p-8 text-[10px] font-black text-slate-500 uppercase tracking-widest">Architectural Focus</th>
-                        <th class="p-8 text-[10px] font-black text-blue-500 uppercase tracking-widest text-center">Fusio (API Management)</th>
-                        <th class="p-8 text-[10px] font-black text-slate-300 uppercase tracking-widest text-center">PostgREST (Data Proxy)</th>
-                    </tr>
-                    </thead>
-                    <tbody class="text-sm text-slate-300">
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Database Engine</span>
-                            <span class="text-[11px] text-slate-500 italic">Compatibility range</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="text-blue-400 font-mono text-xs italic">Agnostic (MySQL, PG, Oracle, MSSQL)</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="text-slate-400 font-mono text-xs italic text-orange-400">PostgreSQL Only</span>
-                        </td>
-                    </tr>
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Business Logic</span>
-                            <span class="text-[11px] text-slate-500 italic">Extending beyond CRUD</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-[10px] font-bold">Native Actions (PHP, JS, SQL)</span>
-                        </td>
-                        <td class="p-8 text-center text-slate-600 italic">Stored Procedures (PL/pgSQL)</td>
-                    </tr>
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Developer Portal</span>
-                            <span class="text-[11px] text-slate-500 italic">Self-service & Onboarding</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="text-emerald-500 text-lg">●</span>
-                            <span class="block text-[10px] text-slate-500 mt-1 uppercase italic">Full Portal + SDK Generation</span>
-                        </td>
-                        <td class="p-8 text-center">
-                            <span class="text-slate-700 text-lg">○</span>
-                            <span class="block text-[10px] text-slate-500 mt-1 uppercase italic text-slate-600">Spec-only (Swagger/OpenAPI)</span>
-                        </td>
-                    </tr>
-                    <tr class="border-b border-white/5 group hover:bg-white/[0.02] transition-colors">
-                        <td class="p-8">
-                            <span class="block font-bold text-white uppercase text-xs tracking-tight">Runtime Performance</span>
-                            <span class="text-[11px] text-slate-500 italic">Execution overhead</span>
-                        </td>
-                        <td class="p-8 text-center font-mono text-xs">High (Compiled/Swoole)</td>
-                        <td class="p-8 text-center">
-                            <span class="text-blue-500 font-mono text-xs font-bold uppercase tracking-widest">Extreme (Haskell-based)</span>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+$source = __FILE__;
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-24">
-            <div class="p-10 rounded-[2rem] bg-slate-900/20 border border-white/5">
-                <h3 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Choose Fusio if...</h3>
-                <ul class="space-y-4 text-sm text-slate-400">
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-blue-500 mt-1">→</span>
-                        "You need a platform that can orchestrate data between multiple different database types or external services."
-                    </li>
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-blue-500 mt-1">→</span>
-                        "You want to provide a professional API product with a developer portal, subscription management, and auto-generated SDKs."
-                    </li>
-                </ul>
-            </div>
-            <div class="p-10 rounded-[2rem] bg-slate-900/20 border border-white/5">
-                <h3 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Choose PostgREST if...</h3>
-                <ul class="space-y-4 text-sm text-slate-400">
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-slate-600 mt-1">→</span>
-                        "You are committed to PostgreSQL and want the fastest possible way to expose your schema with zero boilerplate."
-                    </li>
-                    <li class="flex items-start gap-3 italic">
-                        <span class="text-slate-600 mt-1">→</span>
-                        "Your performance requirements are extreme and your logic can live comfortably within SQL stored procedures."
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="border-t border-white/5 bg-slate-950/40 py-6 group">
-    <div class="container mx-auto px-6">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-6">
-                <div class="flex items-center gap-3 px-3 py-1.5 rounded-md bg-white/[0.03] border border-white/5">
-                    <span class="text-[10px] font-black text-slate-600 uppercase tracking-widest">SHA1</span>
-                    <code class="text-[11px] font-mono font-bold text-slate-400">
-                        <?php echo sha1_file(__FILE__); ?>
-                    </code>
-                </div>
-            </div>
-            <div class="flex items-center gap-6">
-                <a href="https://github.com/apioo/fusio-website/blob/main/resources/template/comparison/<?php echo pathinfo(__FILE__, PATHINFO_BASENAME); ?>"
-                   class="group/link flex items-center gap-2 text-[10px] font-black text-slate-500 hover:text-orange-500 transition-colors uppercase tracking-widest">
-                    <svg class="w-3.5 h-3.5 opacity-50 group-hover/link:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    Improve this page
-                </a>
-                <div class="hidden sm:block w-1 h-1 rounded-full bg-white/10"></div>
-                <a href="https://github.com/apioo/fusio/issues"
-                   class="text-[10px] font-black text-slate-600 hover:text-white transition-colors uppercase tracking-widest">
-                    Report Issue
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<?php include(__DIR__ . '/../inc/footer.php'); ?>
+include(__DIR__ . '/../inc/comparison.php');
