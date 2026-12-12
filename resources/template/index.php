@@ -9,41 +9,55 @@ https://github.com/apioo/fusio
 <section class="container mx-auto px-6 pt-32 pb-20 relative z-10">
     <div class="flex flex-col lg:flex-row items-center gap-16">
         <div class="lg:w-1/2">
-            <!--
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 mb-8">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
                 </span>
-                <span class="text-xs font-bold text-orange-500 uppercase tracking-widest">Major Release 7.0</span>
+                <a href="<?php echo $router->getAbsolutePath([\Chriskapp\Blog\Controller\Index::class, 'show']); ?>" class="text-xs font-bold text-orange-500 uppercase tracking-widest">New: Fusio 7.3 released</a>
             </div>
-            -->
             <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-[0.9] tracking-tighter">
                 API Management <br/>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">for the AI Era.</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">Platform</span>
             </h1>
-            <p class="text-xl text-slate-200 mb-10 max-w-xl leading-relaxed">
-                The open-source API engine that connects your logic to the world, built for developers, optimized for AI agents.
+            <p class="text-xl text-slate-200 mb-6 max-w-xl leading-relaxed">
+                Open source. Built for humans and AI agents.
             </p>
+            <ul class="mb-10 space-y-2 text-slate-300">
+                <li class="flex items-center gap-3"><span class="text-orange-500 font-black">&#10003;</span> Self-hosted, open source and free (Apache 2.0)</li>
+                <li class="flex items-center gap-3"><span class="text-orange-500 font-black">&#10003;</span> Works with any MCP capable agent</li>
+                <li class="flex items-center gap-3"><span class="text-orange-500 font-black">&#10003;</span> Auth, docs, SDKs and monitoring included</li>
+            </ul>
             <div class="flex flex-wrap gap-5 items-center text-center sm:text-left">
-                <a href="https://mailchi.mp/948c47451634/fusio"
+                <a href="<?php echo $router->getAbsolutePath([\App\Controller\Demo::class, 'show']); ?>"
                    class="w-full sm:w-auto bg-orange-500 text-slate-950 px-8 py-4 rounded-full font-bold hover:bg-orange-400 shadow-2xl transition-all inline-block text-center">
-                    Get Updates
-                </a>
-                <a href="<?php echo $router->getAbsolutePath([\App\Controller\Demo::class, 'show']); ?>" class="w-full sm:w-auto bg-white/5 backdrop-blur-md border border-white/10 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
                     Try Live Demo
+                </a>
+                <a href="https://docs.fusio-project.org/docs/installation" class="w-full sm:w-auto bg-white/5 backdrop-blur-md border border-white/10 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
+                    Get Started
+                </a>
+                <a href="https://mailchi.mp/948c47451634/fusio" class="text-slate-400 hover:text-white font-semibold transition-colors">
+                    Get Updates &rarr;
                 </a>
             </div>
         </div>
         <div class="lg:w-1/2 relative">
             <div class="absolute -inset-10 bg-orange-600/20 blur-[120px] rounded-full opacity-40 animate-pulse"></div>
             <div class="relative z-10 animate-float bg-slate-900 border border-white/10 p-1.5 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.6)]">
-                <div class="flex gap-1.5 mb-2 px-3 pt-2">
+                <div class="flex items-center gap-1.5 mb-2 px-3 pt-2">
                     <div class="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
                     <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
                     <div class="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
+                    <span class="ml-3 text-[11px] font-mono text-slate-500">agent &rarr; fusio /mcp</span>
                 </div>
-                <img src="https://www.fusio-project.org/img/screens/backend_dashboard_small.png" alt="Fusio Backend Dashboard" class="w-full h-auto rounded-lg" />
+                <div class="bg-slate-950 rounded-lg p-5 font-mono text-[13px] leading-relaxed space-y-3">
+                    <p class="text-slate-500"><span class="text-orange-400">you</span> &gt; Build me an API to manage my customers from my Postgres database</p>
+                    <p class="text-emerald-400">&#10003; <span class="text-slate-300">backend_connection_create</span> <span class="text-slate-500">&rarr; Postgres "crm"</span></p>
+                    <p class="text-emerald-400">&#10003; <span class="text-slate-300">backend_schema_create</span> <span class="text-slate-500">&rarr; Customer, Customer_Collection</span></p>
+                    <p class="text-emerald-400">&#10003; <span class="text-slate-300">backend_action_create</span> <span class="text-slate-500">&rarr; SQL Select / Insert / Update</span></p>
+                    <p class="text-emerald-400">&#10003; <span class="text-slate-300">backend_operation_create</span> <span class="text-slate-500">&rarr; GET, POST /customers</span></p>
+                    <p class="text-slate-300">Your API is live at <span class="text-orange-400">/customers</span>, documented, secured and ready for SDK generation.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -51,90 +65,166 @@ https://github.com/apioo/fusio
 
 <section class="bg-slate-950 py-24 px-6 overflow-hidden">
     <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-20">
+        <div class="text-center mb-16">
             <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-rose-500">Features</span>
+                The agent drafts. <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-rose-500">You stay in control.</span>
             </h2>
             <p class="text-slate-400 max-w-2xl mx-auto text-lg">
-                Fusio is a complete API management platform designed to turn your technical logic into scalable digital value.
+                Connect any MCP capable agent to Fusio and describe the API you need. Everything it creates lands in the same backend you use by hand,
+                so you can review, change and version it.
             </p>
         </div>
-        <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-            <div class="space-y-6 z-10">
-                <div class="group p-6 rounded-2xl bg-slate-900/50 border border-white/5 hover:border-orange-500/50 transition-all">
-                    <h3 class="text-orange-400 font-bold uppercase text-[10px] tracking-widest mb-2">Data Layer</h3>
-                    <p class="text-white font-semibold mb-1">Database API Gateway</p>
-                    <p class="text-slate-400 text-sm">Instantly expose legacy SQL/NoSQL as REST.</p>
-                </div>
-                <div class="group p-6 rounded-2xl bg-slate-900/50 border border-white/5 hover:border-orange-500/50 transition-all">
-                    <h3 class="text-orange-400 font-bold uppercase text-[10px] tracking-widest mb-2">Infrastructure</h3>
-                    <p class="text-white font-semibold mb-1">Microservice Gateway</p>
-                    <p class="text-slate-400 text-sm">Secure, route, and orchestrate service traffic.</p>
-                </div>
-                <div class="group p-6 rounded-2xl bg-slate-900/50 border border-white/5 hover:border-orange-500/50 transition-all">
-                    <h3 class="text-orange-500 font-bold uppercase text-[10px] tracking-widest mb-2">Intelligence</h3>
-                    <p class="text-white font-semibold mb-1">Analytics & Monitoring</p>
-                    <p class="text-slate-400 text-sm">Track API usage, performance, and errors in real-time.</p>
-                </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-orange-500/10 to-slate-900/60 border border-orange-500/20">
+                <div class="text-xs font-black uppercase tracking-widest text-orange-400 mb-3">1. Describe</div>
+                <h3 class="text-xl font-bold text-white mb-3">Tell an agent what you need</h3>
+                <p class="text-slate-400 mb-4">Point Claude, ChatGPT, Cursor or any MCP client to your Fusio instance, through the <code class="text-orange-300">/mcp</code> endpoint or the <code class="text-orange-300">mcp</code> CLI command. It gets built-in instructions and tools to create:</p>
+                <ul class="space-y-2 text-slate-300 text-sm">
+                    <li><b class="text-white">Connections</b> to SQL, HTTP and other services</li>
+                    <li><b class="text-white">Actions</b> with custom endpoint logic</li>
+                    <li><b class="text-white">Operations</b>, the actual HTTP endpoints</li>
+                </ul>
             </div>
-            <div class="relative flex flex-col items-center">
-                <div class="absolute inset-0 bg-orange-500/20 blur-[100px] rounded-full animate-pulse"></div>
-                <div class="relative w-64 h-64 flex items-center justify-center rounded-full border-2 border-orange-500/30 bg-slate-900 shadow-2xl shadow-orange-500/20">
-                    <div class="text-center p-8 flex flex-col items-center">
-                        <img src="<?php echo $base; ?>/media/logo.svg" alt="Fusio Logo" class="h-24 w-auto mb-4 drop-shadow-[0_0_15px_rgba(249,115,22,0.5)]" />
-                    </div>
-                </div>
-                <div class="mt-12 space-y-4 w-full px-4">
-                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-center backdrop-blur-md group hover:bg-white/10 transition-colors">
-                        <p class="text-white text-sm font-medium">✨ AI-Assisted Development</p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-center backdrop-blur-md group hover:bg-white/10 transition-colors">
-                        <p class="text-white text-sm font-medium">🤖 AI / MCP Integration</p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-center backdrop-blur-md group hover:bg-white/10 transition-colors">
-                        <p class="text-white text-sm font-medium">⚡ Custom API Logic</p>
-                    </div>
-                </div>
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-blue-500/10 to-slate-900/60 border border-blue-500/20">
+                <div class="text-xs font-black uppercase tracking-widest text-blue-400 mb-3">2. Review</div>
+                <h3 class="text-xl font-bold text-white mb-3">Check it in the backend</h3>
+                <p class="text-slate-400 mb-4">Every action is validated before it is saved, and everything is visible in visual designers. Prefer to build it yourself? Do it all by hand, the result is identical.</p>
+                <ul class="space-y-2 text-slate-300 text-sm">
+                    <li><b class="text-white">Backend UI</b> with action, schema and operation designers</li>
+                    <li><b class="text-white">CLI</b> with <code class="text-blue-300">deploy</code> and <code class="text-blue-300">snapshot</code> for Git</li>
+                    <li><b class="text-white">Marketplace</b> with ready-made actions</li>
+                </ul>
             </div>
-            <div class="space-y-6 z-10 lg:text-right">
-                <div class="group p-6 rounded-2xl bg-slate-900/50 border border-white/5 hover:border-blue-500/50 transition-all">
-                    <h3 class="text-blue-400 font-bold uppercase text-[10px] tracking-widest mb-2">Consumption</h3>
-                    <p class="text-white font-semibold mb-1">API Developer Portal</p>
-                    <p class="text-slate-400 text-sm">Self-service docs, testing tools, and keys.</p>
-                </div>
-                <div class="group p-6 rounded-2xl bg-slate-900/50 border border-white/5 hover:border-blue-500/50 transition-all">
-                    <h3 class="text-blue-400 font-bold uppercase text-[10px] tracking-widest mb-2">Economy</h3>
-                    <p class="text-white font-semibold mb-1">API Monetization</p>
-                    <p class="text-slate-400 text-sm">Manage plans, quotas, and subscription billing.</p>
-                </div>
-                <div class="group p-6 rounded-2xl bg-slate-900/50 border border-white/5 hover:border-blue-500/50 transition-all">
-                    <h3 class="text-blue-400 font-bold uppercase text-[10px] tracking-widest mb-2">Automation</h3>
-                    <p class="text-white font-semibold mb-1">SDK Automation</p>
-                    <p class="text-slate-400 text-sm">Zero-effort multi-language client generation.</p>
-                </div>
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-emerald-500/10 to-slate-900/60 border border-emerald-500/20">
+                <div class="text-xs font-black uppercase tracking-widest text-emerald-400 mb-3">3. Ship</div>
+                <h3 class="text-xl font-bold text-white mb-3">Fusio handles the rest</h3>
+                <p class="text-slate-400 mb-4">Authentication, scopes, rate limits, docs and SDKs are part of the platform, so they never depend on what the agent remembered to build.</p>
+                <ul class="space-y-2 text-slate-300 text-sm">
+                    <li><b class="text-white">OAuth2</b> and fine-grained scopes</li>
+                    <li><b class="text-white">OpenAPI</b> spec and developer portal</li>
+                    <li><b class="text-white">Logs</b> for requests and action messages</li>
+                </ul>
             </div>
         </div>
     </div>
 </section>
 
-<section class="relative py-32 overflow-hidden">
+<section class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter">
+                What do you want to <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">build?</span>
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-8 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <h3 class="text-white font-bold text-xl mb-2">Turn your database into a REST API</h3>
+                <p class="text-slate-400">Connect MySQL, PostgreSQL or SQL Server and expose tables as documented, secured endpoints without writing a backend. Adapters add NoSQL stores like MongoDB.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <h3 class="text-white font-bold text-xl mb-2">Put an API gateway in front of your services</h3>
+                <p class="text-slate-400">Proxy microservices and legacy systems, add authentication, rate limiting and request validation in one place.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <h3 class="text-white font-bold text-xl mb-2">Give agents safe access to your data</h3>
+                <p class="text-slate-400">Every operation is an MCP tool, and every call is checked against the scopes of the token. Agents can only do what you allow.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <h3 class="text-white font-bold text-xl mb-2">Launch and monetize an API product</h3>
+                <p class="text-slate-400">Offer a developer portal with self-service registration, plans, quotas and generated SDKs for your customers.</p>
+            </div>
+        </div>
+        <p class="text-center text-slate-400 mt-10">
+            Evaluating options? See how Fusio compares to
+            <a href="<?php echo $router->getAbsolutePath([\App\Controller\Comparison::class, 'show']); ?>" class="text-orange-400 hover:text-orange-300 font-semibold">Kong, Tyk, WSO2 and others &rarr;</a>
+        </p>
+    </div>
+</section>
+
+<section class="py-24 px-6 relative">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter">
+                From idea to <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">live API</span> in four steps
+            </h2>
+            <p class="text-slate-400 max-w-2xl mx-auto text-lg">The same building blocks, whether an agent or you assemble them.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="relative p-6 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <div class="text-5xl font-black text-orange-500/20 absolute top-4 right-5">1</div>
+                <h3 class="text-white font-bold text-lg mb-2">Connect</h3>
+                <p class="text-slate-400 text-sm">Add a <b class="text-slate-200">connection</b> to your data or service: SQL, HTTP, Redis, queues and more. Extra adapters add MongoDB or Elasticsearch.</p>
+            </div>
+            <div class="relative p-6 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <div class="text-5xl font-black text-orange-500/20 absolute top-4 right-5">2</div>
+                <h3 class="text-white font-bold text-lg mb-2">Define logic</h3>
+                <p class="text-slate-400 text-sm">Create an <b class="text-slate-200">action</b>: select data from a table, proxy an HTTP request, or run custom code in PHP, JavaScript or Python.</p>
+            </div>
+            <div class="relative p-6 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <div class="text-5xl font-black text-orange-500/20 absolute top-4 right-5">3</div>
+                <h3 class="text-white font-bold text-lg mb-2">Publish</h3>
+                <p class="text-slate-400 text-sm">Expose it as an <b class="text-slate-200">operation</b>, a real HTTP endpoint with a typed schema, scopes, rate limits and stability levels.</p>
+            </div>
+            <div class="relative p-6 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-orange-500/40 transition-all">
+                <div class="text-5xl font-black text-orange-500/20 absolute top-4 right-5">4</div>
+                <h3 class="text-white font-bold text-lg mb-2">Share</h3>
+                <p class="text-slate-400 text-sm">Developers get an <b class="text-slate-200">OpenAPI spec</b>, a developer portal and generated SDKs. Agents get MCP tools.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-slate-950 py-24 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter">
+                Everything you need to <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-rose-500">run APIs</span>
+            </h2>
+            <p class="text-slate-400 max-w-2xl mx-auto text-lg">
+                Fusio is a complete API management platform designed to turn your technical logic into scalable digital value.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php
+            $features = [
+                ['Agent ready (MCP)', 'Built-in MCP server and agent chat. Agents create connections, actions and operations, and background agent tasks handle bigger jobs.', 'text-orange-400', 'hover:border-orange-500/50'],
+                ['Database API gateway', 'Expose SQL databases, and NoSQL stores through adapters, as REST APIs without writing a backend.', 'text-orange-400', 'hover:border-orange-500/50'],
+                ['Custom API logic', 'Write endpoint logic in PHP, JavaScript or Python through workers, or use a ready-made action from the marketplace.', 'text-orange-400', 'hover:border-orange-500/50'],
+                ['Authentication and scopes', 'OAuth2, access tokens and identity providers like GitHub or Google. Fine-grained scopes per operation.', 'text-blue-400', 'hover:border-blue-500/50'],
+                ['Developer portal', 'Self-service registration, API docs, SDKs, apps and access tokens for your API consumers.', 'text-blue-400', 'hover:border-blue-500/50'],
+                ['Monetization', 'Plans, quotas, rate limiting and subscription billing for paid APIs.', 'text-blue-400', 'hover:border-blue-500/50'],
+                ['OpenAPI and SDKs', 'Automatic OpenAPI and TypeAPI specs plus client SDKs for PHP and TypeScript, more languages through SDKgen.', 'text-emerald-400', 'hover:border-emerald-500/50'],
+                ['Monitoring and logs', 'Track usage, performance and errors in real time, including messages logged inside your actions.', 'text-emerald-400', 'hover:border-emerald-500/50'],
+                ['Apps and forms', 'Ready-made apps: developer portal, agent chat and a form app which renders UIs for your endpoints.', 'text-emerald-400', 'hover:border-emerald-500/50'],
+                ['Events and webhooks', 'Webhooks and triggers react to events in your API, cronjobs run actions on a schedule.', 'text-purple-400', 'hover:border-purple-500/50'],
+                ['Config as code', 'Deploy and snapshot actions, schemas, operations and more through the CLI and keep them in Git.', 'text-purple-400', 'hover:border-purple-500/50'],
+                ['Open source', 'Apache 2.0 licensed, self-hosted, no vendor lock-in. Run it with Docker or on any PHP host.', 'text-purple-400', 'hover:border-purple-500/50'],
+            ];
+            foreach ($features as [$title, $text, $color, $hover]): ?>
+            <div class="p-6 rounded-2xl bg-slate-900/50 border border-white/5 <?php echo $hover; ?> transition-all">
+                <h3 class="<?php echo $color; ?> font-bold text-lg mb-2"><?php echo $title; ?></h3>
+                <p class="text-slate-400 text-sm leading-relaxed"><?php echo $text; ?></p>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <div class="mt-16 relative max-w-5xl mx-auto">
+            <div class="absolute -inset-6 bg-orange-500/10 blur-3xl rounded-full"></div>
+            <div class="relative bg-slate-900 border border-white/10 p-1.5 rounded-2xl shadow-2xl">
+                <img src="<?php echo $base; ?>/img/screens/backend_operation_small.png" alt="Fusio backend operation designer" class="w-full h-auto rounded-lg" loading="lazy" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="relative py-28 overflow-hidden">
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-orange-500/10 blur-[120px] -z-10"></div>
     <div class="container mx-auto px-6">
         <div class="max-w-4xl mx-auto text-center">
-            <div class="flex justify-center mb-8">
-                <svg class="w-12 h-12 text-orange-500/40" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V12C14.017 12.5523 13.5693 13 13.017 13H11.017C10.4647 13 10.017 12.5523 10.017 12V9C10.017 6.23858 12.2556 4 15.017 4H19.017C21.7784 4 24.017 6.23858 24.017 9V15C24.017 18.3137 21.3307 21 18.017 21H14.017ZM0.0170898 21L0.0170898 18C0.0170898 16.8954 0.91252 16 2.01709 16H5.01709C5.56937 16 6.01709 15.5523 6.01709 15V9C6.01709 8.44772 5.56937 8 5.01709 8H1.01709C0.464804 8 0.0170898 8.44772 0.0170898 9V12C0.0170898 12.5523 -0.430626 13 -0.98291 13H-2.98291C-3.5352 13 -3.98291 12.5523 -3.98291 12V9C-3.98291 6.23858 -1.74433 4 1.01709 4H5.01709C7.77851 4 10.0171 6.23858 10.0171 9V15C10.0171 18.3137 7.3308 21 4.01709 21H0.0170898Z" />
-                </svg>
-            </div>
             <blockquote class="text-3xl md:text-5xl font-bold text-white leading-tight mb-10 tracking-tight italic">
                 "Fusio turns business logic into <span class="text-orange-500">universal capabilities</span> for the web, mobile, and AI agents."
             </blockquote>
-            <div class="flex items-center justify-center gap-4">
-                <div class="text-left">
-                    <div class="text-lg font-bold text-white">Christoph Kappestein</div>
-                    <div class="text-sm text-slate-500 uppercase tracking-widest font-medium">Developer of Fusio</div>
-                </div>
-            </div>
+            <div class="text-lg font-bold text-white">Christoph Kappestein</div>
+            <div class="text-sm text-slate-500 uppercase tracking-widest font-medium">Developer of Fusio</div>
         </div>
     </div>
 </section>
@@ -181,6 +271,18 @@ https://github.com/apioo/fusio
                     <span class="text-xs text-slate-400 uppercase tracking-widest">Custom Logic</span>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 px-6">
+    <div class="max-w-4xl mx-auto text-center p-12 rounded-3xl bg-gradient-to-br from-orange-500/15 to-slate-900/60 border border-orange-500/20">
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4 tracking-tighter">Ready to build your API?</h2>
+        <p class="text-slate-300 text-lg mb-8">Start Fusio with Docker in minutes, then connect your favorite agent or open the backend.</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="https://docs.fusio-project.org/docs/installation" class="bg-orange-500 text-slate-950 px-8 py-4 rounded-full font-bold hover:bg-orange-400 transition-all">Install Fusio</a>
+            <a href="<?php echo $router->getAbsolutePath([\App\Controller\Demo::class, 'show']); ?>" class="bg-white/5 border border-white/10 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">Try Live Demo</a>
+            <a href="https://github.com/apioo/fusio" class="bg-white/5 border border-white/10 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">Star on GitHub</a>
         </div>
     </div>
 </section>

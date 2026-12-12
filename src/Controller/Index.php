@@ -19,7 +19,9 @@ class Index extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Open Source API & AI Management Platform',
+            'title' => 'Fusio | Open Source API Management Platform for Humans and AI Agents',
+            'description' => 'Fusio is an open source, self-hosted API management platform. Build, secure and publish REST APIs with or without an AI agent: database to REST API, API gateway, developer portal, OAuth2, SDKs and MCP.',
+            'keywords' => 'Open Source API Management, API Gateway, API Management Platform, Database to REST API, Self-hosted API Management, MCP, AI Agents, Kong Alternative, Developer Portal',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
         ];
 
