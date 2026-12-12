@@ -26,9 +26,9 @@ class Developers extends ControllerAbstract
         }
 
         $data = [
-            'title' => 'Developer Hub | Docs, Installation & SDK Generation',
-            'description' => 'The definitive guide for Fusio developers. Access installation docs, multi-language SDKs, and API specifications to build, deploy, and scale your API products in minutes.',
-            'keywords' => 'Fusio Developer Documentation, API Management Installation, PHP API Framework, Deploy API Gateway, Multi-language API SDKs, API Specification Tools, Fusio Tutorial, Serverless API Deployment',
+            'title' => 'Download, SDKs and API Specifications | Fusio',
+            'description' => 'Install Fusio via release archive, Composer or Docker, use the client SDKs, read the Backend, Consumer and System API specs and get developer tools.',
+            'keywords' => 'Fusio Download, Fusio Installation, Fusio Docker, Fusio SDK, OpenAPI Specification, VS Code Plugin',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Developers',
             'tagline' => 'Start building with Fusio. Access installation guides, multi-language SDKs, and full API specifications.',

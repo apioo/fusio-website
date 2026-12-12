@@ -19,7 +19,8 @@ class System extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'System API',
+            'title' => 'System API Reference | Fusio',
+            'description' => 'OpenAPI reference of the Fusio System API with health checks, meta information and versioning details of your instance.',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'filter' => 'system',
         ];

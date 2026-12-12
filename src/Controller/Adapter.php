@@ -27,9 +27,9 @@ class Adapter extends ControllerAbstract
         $communityAdapters = array_map($this->build(...), $communityAdapters);
 
         $data = [
-            'title' => 'API Adapters | Connect Data Sources & Services to Fusio',
-            'description' => 'Discover official and community-driven Fusio adapters. Easily connect your API to SQL, NoSQL, and 3rd-party services to automate data workflows.',
-            'keywords' => 'API Adapters, Database to REST, Fusio Extensions, SQL API Connector, NoSQL Integration, API Middleware, Custom Data Sources',
+            'title' => 'API Adapters for Databases and Services | Fusio',
+            'description' => 'Browse official and community Fusio adapters to connect your API to SQL and NoSQL databases and third-party services, installed through Composer.',
+            'keywords' => 'Fusio Adapter, API Connector, SQL Adapter, NoSQL Adapter, Composer Package, Fusio Extensions',
             'headline' => 'Adapter',
             'tagline' => 'Connect any data source. Browse official and community adapters for SQL, NoSQL, and 3rd-party services.',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),

@@ -19,9 +19,9 @@ class Framework extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Framework',
+            'title' => 'Framework: PHP API as Code Starter | Fusio',
             'description' => 'Use Fusio as a PHP framework. Keep operations, schemas and scopes as version controlled files and write your business logic in plain PHP classes.',
-            'keywords' => 'Fusio Framework, PHP API Framework, API as Code, Starter Repository, TypeSchema, Doctrine Migrations, REST API',
+            'keywords' => 'Fusio Framework, PHP API Framework, API as Code, TypeSchema, Doctrine Migrations',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Framework',
             'tagline' => 'Starter repository designed to help you leverage Fusio as a professional PHP framework foundation.',

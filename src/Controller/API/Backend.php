@@ -19,7 +19,8 @@ class Backend extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Backend API',
+            'title' => 'Backend API Reference | Fusio',
+            'description' => 'OpenAPI reference of the Fusio Backend API to automate the configuration of your instance, manage actions and handle user permissions.',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'filter' => 'backend',
         ];

@@ -1,3 +1,7 @@
+<?php
+$description = 'News, release announcements and technical articles about Fusio, the open source API management platform, from the Fusio team.';
+$keywords = 'Fusio Blog, Fusio Release, API Management Articles, Open Source API News';
+?>
 <?php include(__DIR__ . '/inc/header.php'); ?>
 
 <header class="relative pt-16 pb-16 overflow-hidden border-b border-white/5">

@@ -19,9 +19,9 @@ class Partner extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Official Partners | Supporting the Fusio API Ecosystem',
-            'description' => 'Meet the organizations and partners driving the growth of the Fusio open-source platform. Join our network of API management specialists and contributors.',
-            'keywords' => 'Fusio Partners, Open Source Support, API Ecosystem, Tech Partnerships, Fusio Contributors, Enterprise API Support, Community Partners',
+            'title' => 'Partners and Supporters | Fusio',
+            'description' => 'Meet the partners who support the open source development of Fusio, and get in touch if you want to support the future of the project.',
+            'keywords' => 'Fusio Partner, Open Source Sponsor, Fusio Supporter, JetBrains',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Partner',
             'tagline' => 'Organizations and experts actively contributing to the growth and sustainability of the Fusio platform.',

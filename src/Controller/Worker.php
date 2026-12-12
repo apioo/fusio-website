@@ -19,9 +19,9 @@ class Worker extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Multi-Language Workers | Polyglot API Execution Runtimes',
-            'description' => 'Execute business logic in your preferred language. Fusio Workers support Javascript, Python, PHP, and more, while maintaining a unified API contract.',
-            'keywords' => 'API Worker, Polyglot Backend, Serverless Runtimes, Fusio Worker, Multi-language API, Python API Logic, Javascript API Execution',
+            'title' => 'Workers: PHP, JavaScript, Python and Java | Fusio',
+            'description' => 'Write API logic in your preferred language. Fusio workers execute PHP, JavaScript, Python and Java code and are available on GitHub and Docker.',
+            'keywords' => 'Fusio Worker, PHP Worker, JavaScript Worker, Python Worker, Java Worker, Multi-language API',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Worker',
             'tagline' => 'Execute logic in any language. Run your business code in Javascript, Python, or PHP via unified runtimes.',

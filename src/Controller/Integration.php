@@ -19,9 +19,9 @@ class Integration extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'API Integrations | Reference Implementations & Boilerplates',
-            'description' => 'Accelerate development with Fusio integration samples. Explore boilerplate projects for authentication, API consumption, and cross-ecosystem interaction.',
-            'keywords' => 'API Integration Samples, Fusio Boilerplate, API Authentication Example, REST API Reference, GitHub API Starter, Fusio Integration Guide',
+            'title' => 'Sample Apps in PHP, Python, Go, C# and Java | Fusio',
+            'description' => 'Sample projects on GitHub which show how to integrate the Fusio API into your own CLI and backend applications with PHP, Python, Go, C# and Java.',
+            'keywords' => 'Fusio Samples, API Integration Example, Fusio PHP, Fusio Python, Fusio Go, Fusio Java',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Integration',
             'tagline' => 'Build faster with reference implementations and code samples for authentication and API consumption.',

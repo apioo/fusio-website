@@ -19,9 +19,9 @@ class Ecosystem extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Ecosystem | Open Source API Tools, TypeAPI & SDKgen',
-            'description' => 'Extend Fusio with a powerful ecosystem of open-source tools. From SDKgen for client libraries to TypeAPI for better specifications, discover the projects powering modern API development.',
-            'keywords' => 'Fusio Ecosystem, SDKgen, TypeAPI, TypeSchema, API Documentation Tools, Automated SDK Generation, Open Source API Tools, TypeHub, API Monitoring Service, PSX Framework',
+            'title' => 'Ecosystem: Tools and Open Source Projects | Fusio',
+            'description' => 'Discover the projects around Fusio: Marketplace, SDKgen, TypeHub, Grid, Plant, Pulse, the Framework starter, PSX, TypeSchema and TypeAPI.',
+            'keywords' => 'Fusio Ecosystem, SDKgen, TypeHub, TypeAPI, TypeSchema, PSX Framework, Open Source API Tools',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Ecosystem',
             'tagline' => 'Besides our core product, we offer additional services and open-source projects to augment the functionality of Fusio.',

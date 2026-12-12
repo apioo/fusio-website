@@ -19,9 +19,9 @@ class Grid extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Grid',
-            'description' => 'Fusio Grid turns any MySQL, PostgreSQL or SQLite database into a secure, type-safe REST API with a single command.',
-            'keywords' => 'Fusio Grid, Database to REST API, Instant API, CRUD API Generator, PostgREST Alternative, MySQL REST API, PostgreSQL REST API',
+            'title' => 'Grid: Database to REST API Generator | Fusio',
+            'description' => 'Fusio Grid turns any MySQL, MariaDB, PostgreSQL or SQLite database into a secure, type-safe REST API with a single command.',
+            'keywords' => 'Fusio Grid, Database to REST API, CRUD API Generator, PostgREST Alternative, MySQL REST API, PostgreSQL REST API',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Grid',
             'tagline' => 'Connect to any MySQL, PostgreSQL, or SQLite database to automatically expose your table schemas as secure, type-safe REST endpoints.',

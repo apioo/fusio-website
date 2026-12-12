@@ -30,9 +30,9 @@ class Contact extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Contact the Fusio Team | Developer Support & Inquiries',
-            'description' => 'Get in touch with the creators of Fusio. Contact our development team for project inquiries, technical feedback, or partnership opportunities.',
-            'keywords' => 'Contact Fusio, API Support, Developer Feedback, Project Inquiries, Fusio Team, Open Source Contact, Technical Support',
+            'title' => 'Contact the Fusio Team | Fusio',
+            'description' => 'Contact the Fusio developers with questions or feedback through the contact form, join the Discord chat or report issues on GitHub.',
+            'keywords' => 'Contact Fusio, Fusio Support, Fusio Discord, Fusio GitHub Issues, Developer Feedback',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Contact',
             'tagline' => 'Have questions or feedback? Reach out to the Fusio development team directly for support or inquiries.',
@@ -87,9 +87,9 @@ class Contact extends ControllerAbstract
         }
 
         $data = [
-            'title' => 'Contact the Fusio Team | Developer Support & Inquiries',
-            'description' => 'Get in touch with the creators of Fusio. Contact our development team for project inquiries, technical feedback, or partnership opportunities.',
-            'keywords' => 'Contact Fusio, API Support, Developer Feedback, Project Inquiries, Fusio Team, Open Source Contact, Technical Support',
+            'title' => 'Contact the Fusio Team | Fusio',
+            'description' => 'Contact the Fusio developers with questions or feedback through the contact form, join the Discord chat or report issues on GitHub.',
+            'keywords' => 'Contact Fusio, Fusio Support, Fusio Discord, Fusio GitHub Issues, Developer Feedback',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Contact',
             'tagline' => 'Have questions or feedback? Reach out to the Fusio development team directly for support or inquiries.',

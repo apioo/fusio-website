@@ -3,18 +3,18 @@
 <head>
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta name="description" content="<?php echo $description ?? 'Fusio is an open source API management platform designed for API builders and developers.'; ?>"/>
-    <meta name="keywords" content="<?php echo $keywords ?? 'API, API Gateway, API Management, API Platform, AI Management, REST API, Agentic, Backend, MCP'; ?>"/>
+    <meta name="description" content="<?php echo $description ?? 'Fusio is an open source, self-hosted API management platform to build, secure and publish REST APIs.'; ?>"/>
+    <meta name="keywords" content="<?php echo $keywords ?? 'Fusio, Open Source API Management, API Gateway, REST API, MCP'; ?>"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta property="og:url" content="<?php echo $canonical; ?>"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:title" content="<?php echo $title !== null ? $title : 'Fusio | Open Source API & AI Management'; ?>"/>
-    <meta property="og:description" content="<?php echo $description ?? 'Fusio is an open source API management platform designed for API builders and developers.'; ?>"/>
+    <meta property="og:title" content="<?php echo $title ?? 'Fusio | Open Source API Management Platform'; ?>"/>
+    <meta property="og:description" content="<?php echo $description ?? 'Fusio is an open source, self-hosted API management platform to build, secure and publish REST APIs.'; ?>"/>
     <meta property="og:image" content="https://www.fusio-project.org/img/github_preview.png"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:site" content="@FusioAPI"/>
     <meta name="fediverse:creator" content="@fusio@fosstodon.org">
-    <title><?php echo $title ?? 'Fusio - Open source API management platform'; ?></title>
+    <title><?php echo $title ?? 'Fusio | Open Source API Management Platform'; ?></title>
     <link rel="preload" href="<?php echo $base; ?>/dist/app.min.css" as="style"/>
     <link rel="preload" href="<?php echo $base; ?>/dist/app.min.js" as="script"/>
     <link rel="icon" href="<?php echo $base; ?>/img/fusio_32px.png" type="image/png"/>

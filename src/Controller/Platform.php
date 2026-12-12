@@ -19,9 +19,9 @@ class Platform extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Platform | Open Source API Management & Backend Logic Engine',
-            'description' => 'Explore the core architecture of Fusio. Learn how our open-source API management platform uses Actions, Schemas, and Connections to automate your API lifecycle and backend logic.',
-            'keywords' => 'Open Source API Management, API Lifecycle Automation, Self-hosted API Gateway, Backend API Logic Engine, Fusio Architecture, API Governance Platform, REST API Construction Kit',
+            'title' => 'Platform: Core Concepts and Architecture | Fusio',
+            'description' => 'Learn how Fusio works: operations, actions, schemas, connections, events, cronjobs and triggers, plus AI agents and workers for custom logic.',
+            'keywords' => 'Fusio Architecture, API Operations, API Actions, TypeSchema, Event Driven API, AI Agents',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Platform',
             'tagline' => 'An overview of the core entities and unique concepts that form the foundation of the Fusio API management platform.',

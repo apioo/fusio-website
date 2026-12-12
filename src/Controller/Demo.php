@@ -19,9 +19,9 @@ class Demo extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Live API Sandbox | Interactive Fusio Demo & Developer Portal',
-            'description' => 'Test drive Fusio in a fully hosted sandbox. Explore the management interface, the developer portal, and the API engine in real-time with no installation required.',
-            'keywords' => 'Live API Demo, Fusio Sandbox, Interactive API Management, Test Drive Fusio, API Portal Demo, Open Source API Gateway Demo, Try Fusio Online',
+            'title' => 'Live Demo: Backend and Developer Portal | Fusio',
+            'description' => 'Try Fusio online without installation. Log in to the hosted demo and explore the backend, the developer portal, the live API and its documentation.',
+            'keywords' => 'Fusio Demo, API Management Demo, Developer Portal Demo, API Sandbox, Try Fusio Online',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Demo',
             'tagline' => 'Explore a fully hosted Fusio instance. Test the management interface, the developer portal, and the API engine in real-time.',

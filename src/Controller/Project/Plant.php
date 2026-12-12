@@ -19,9 +19,9 @@ class Plant extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Plant',
-            'description' => 'Fusio Plant is an open-source server panel to self-host Fusio and other apps on your own infrastructure, a lightweight alternative to cPanel or Plesk.',
-            'keywords' => 'Fusio Plant, Server Panel, Self-Hosting, Docker Hosting, cPanel Alternative, Plesk Alternative, Automatic SSL',
+            'title' => 'Plant: Open Source Self-Hosting Server Panel | Fusio',
+            'description' => 'Fusio Plant is an open source server panel to self-host Fusio and other apps with Docker, a lightweight alternative to cPanel or Plesk.',
+            'keywords' => 'Fusio Plant, Server Panel, Self-Hosting, Docker Hosting, cPanel Alternative, Plesk Alternative',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Plant',
             'tagline' => 'Server panel to easily self-host Fusio and other apps on your own infrastructure with one click.',

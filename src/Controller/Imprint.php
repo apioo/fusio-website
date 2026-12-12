@@ -35,9 +35,9 @@ class Imprint extends ControllerAbstract
         }
 
         $data = [
-            'title' => 'Imprint & Legal Disclosure | Fusio Project Identification',
-            'description' => 'Official legal disclosure and provider identification for the Fusio project. View the terms and regulatory information for our digital ecosystem.',
-            'keywords' => 'Fusio Imprint, Legal Disclosure, Provider Identification, Terms of Service, Project Governance, Legal Information, Regulatory Compliance',
+            'title' => 'Imprint and Legal Notice | Fusio',
+            'description' => 'Imprint of the Fusio project website with the provider identification and the legal information about who is responsible for this site.',
+            'keywords' => 'Fusio Imprint, Legal Notice, Provider Identification',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Imprint',
             'tagline' => 'Provider identification, legal disclosures, and regulatory information for the Fusio project.',

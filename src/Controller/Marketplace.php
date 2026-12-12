@@ -27,9 +27,9 @@ class Marketplace extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Marketplace | Fusio Extensions, Apps & API Bundles',
-            'description' => 'Browse the Fusio Marketplace to find community-built frontend apps, modular bundles, and custom actions. Accelerate your API development with ready-to-use extensions.',
-            'keywords' => 'Fusio Marketplace, Fusio apps, API extensions, Fusio actions, community apps, Fusio backend, Fusio CLI, API management tools, Fusio integrations, open-source API apps, Fusio developer portal, Fusio extensions',
+            'title' => 'Marketplace: Apps and Bundles | Fusio',
+            'description' => 'Browse the Fusio Marketplace for ready-made apps and bundles which you can install into your Fusio instance to extend your API platform.',
+            'keywords' => 'Fusio Marketplace, Fusio Apps, Fusio Bundles, API Extensions, Fusio Developer Portal',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Marketplace',
             'tagline' => 'The central exchange for the Fusio ecosystem where the community shares frontend apps and modular bundles.',

@@ -19,7 +19,8 @@ class Consumer extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Consumer API',
+            'title' => 'Consumer API Reference | Fusio',
+            'description' => 'OpenAPI reference of the Fusio Consumer API for developer registration, app management and the subscription lifecycle.',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'filter' => 'consumer',
         ];

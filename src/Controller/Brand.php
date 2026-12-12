@@ -19,9 +19,9 @@ class Brand extends ControllerAbstract
     public function show(): mixed
     {
         $data = [
-            'title' => 'Brand Assets & Media Kit | Official Fusio Logos & Guidelines',
-            'description' => 'Download official Fusio brand assets, logos, and style guides. Ensure consistent communication when featuring the Fusio API platform in your projects.',
-            'keywords' => 'Fusio Brand Assets, API Management Logo, Fusio Media Kit, Brand Guidelines, Open Source Branding, Vector Logos, Style Guide',
+            'title' => 'Brand Assets and Logos | Fusio',
+            'description' => 'Download the official Fusio logo as PNG in several sizes or as scalable SVG file to feature Fusio in your articles, presentations and projects.',
+            'keywords' => 'Fusio Logo, Fusio Brand Assets, Fusio Media Kit, SVG Logo, PNG Logo',
             'canonical' => $this->reverseRouter->getUrl([self::class, 'show']),
             'headline' => 'Brand',
             'tagline' => 'Official logos and brand guidelines for featuring Fusio in your marketing materials and technical content.',
