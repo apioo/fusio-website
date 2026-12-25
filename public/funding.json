@@ -1,0 +1,60 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Christoph Kappestein",
+    "email": "christoph.kappestein@gmail.com",
+    "description": "I am a software developer, and I enjoy building and innovating solutions for the API ecosystem using type-safe and object-oriented languages such as PHP, TypeScript, and Java.",
+    "webpageUrl": {
+      "url": "https://chrisk.app/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "fusio",
+      "name": "Fusio",
+      "description": "Self-Hosted API Management for Builders",
+      "webpageUrl": {
+        "url": "https://www.fusio-project.org/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/apioo/fusio"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "api",
+        "api-management",
+        "fusio",
+        "backend"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/chriskapp",
+        "description": "Donate directly via PayPal"
+      },
+      {
+        "guid": "paypal",
+        "type": "payment-provider",
+        "address": "https://www.paypal.me/fusioapi",
+        "description": "Donate directly via GitHub Sponsors"
+      },
+      {
+        "guid": "patreon",
+        "type": "payment-provider",
+        "address": "https://patreon.com/fusio",
+        "description": "Donate directly via Patreon"
+      }
+    ],
+    "plans": [
+    ]
+  }
+}
