@@ -29,7 +29,9 @@
         "api",
         "api-management",
         "fusio",
-        "backend"
+        "backend",
+        "developer-tools",
+        "server"
       ]
     }
   ],
