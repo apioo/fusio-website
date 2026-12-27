@@ -57,6 +57,42 @@
       }
     ],
     "plans": [
+      {
+        "guid": "basic",
+        "status": "active",
+        "name": "Basic",
+        "description": "You support the active development of our projects. Get a Sponsor badge on your profile ",
+        "amount": 10,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": [
+          "github"
+        ]
+      },
+      {
+        "guid": "advanced",
+        "status": "active",
+        "name": "Advanced",
+        "description": "You greatly support the active development of our projects. If you like, you can be listed at our README page as official supporter.",
+        "amount": 20,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": [
+          "github"
+        ]
+      },
+      {
+        "guid": "premium",
+        "status": "active",
+        "name": "Premium",
+        "description": "Your support us moving API development to the next level. If you like we can add a link and logo to our website.",
+        "amount": 50,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": [
+          "github"
+        ]
+      }
     ]
   }
 }
