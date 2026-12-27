@@ -1,0 +1,72 @@
+﻿
+    ███████╗██╗   ██╗███████╗██╗ ██████╗
+    ██╔════╝██║   ██║██╔════╝██║██╔═══██╗
+    █████╗  ██║   ██║███████╗██║██║   ██║
+    ██╔══╝  ██║   ██║╚════██║██║██║   ██║
+    ██║     ╚██████╔╝███████║██║╚██████╔╝
+    ╚═╝      ╚═════╝ ╚══════╝╚═╝ ╚═════╝
+
+    Open Source API Management for Humans and AI Agents
+    https://www.fusio-project.org/
+
+
+/* TEAM */
+
+    Creator & Maintainer: Christoph Kappestein
+    Site:                 https://chrisk.app
+    GitHub:               https://github.com/chriskapp
+    Location:             Germany
+
+
+/* THANKS */
+
+    To every contributor, sponsor, bug reporter and builder
+    who helps to make Fusio better. You are awesome!
+
+    https://github.com/apioo/fusio
+
+
+/* WHAT IS FUSIO? */
+
+    A self-hosted API platform which turns your business logic
+    into scalable API products.
+
+      [database] ---+                  +---> [apps]
+      [services] ---+--->  F U S I O --+---> [developers]
+      [your code] --+                  +---> [ai agents]
+
+    > API gateway for databases and microservices
+    > Native MCP support for AI agents
+    > Developer portal and SDK generation
+    > Monetization, analytics and OAuth2
+
+
+/* FUSIO */
+
+    Language:   PHP
+    Apps:       JavaScript, Angular
+    Database:   MySQL, PostgreSQL, SQLite
+    Standards:  OpenAPI, TypeAPI, OAuth2, MCP
+    License:    Apache-2.0
+
+
+/* THIS SITE */
+
+    Software:   PHP, PSX Framework, Tailwind CSS
+    Standards:  HTML5, CSS3
+    Language:   English
+
+
+/* JOIN US */
+
+    Code:       https://github.com/apioo/fusio
+    Docs:       https://docs.fusio-project.org/
+    Discord:    https://discord.gg/eMrMgwsc6e
+    X:          https://twitter.com/FusioAPI
+    YouTube:    https://youtube.com/@FusioAPI
+    Bluesky:    https://bsky.app/profile/fusioapi.bsky.social
+    Mastodon:   https://fosstodon.org/@fusio
+    Sponsor:    https://github.com/sponsors/chriskapp
+
+
+    $ docker pull fusio/fusio    # start building
