@@ -1,6 +1,104 @@
 <?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
     <entry>
+        <title>Fusio 7.3.1 released</title>
+        <updated>2026-12-27T01:23:00Z</updated>
+        <summary>
+            Fusio 7.3.1 is a security release which fixes five vulnerabilities, one of them critical. We recommend all users to update
+        </summary>
+        <category term="fusio" />
+        <category term="announcement" />
+        <content type="html"><![CDATA[
+
+<p>We have released Fusio 7.3.1. This is mainly a security release which fixes five vulnerabilities, one rated
+critical, three high and one medium. <b>We recommend all users to update as soon as possible.</b></p>
+
+<p>If you use the CLI processor action, please read the notes below before you update, since the fix contains a
+breaking change.</p>
+
+<h2>Security fixes</h2>
+
+<ul>
+    <li>
+        <b>Command execution through the CLI processor (critical)</b>
+        <p>The CLI processor passed all query and path parameters to the command as environment variables, and the
+        caller could choose the variable names, i.e. <code>LD_PRELOAD</code> or <code>BASH_ENV</code>. This made it
+        possible to execute arbitrary commands on the server, for a public operation even without authentication. You
+        are only affected if you have an operation which uses a CLI processor action. All these parameters are now
+        prefixed with <code>PARAM_</code>.</p>
+        <p><b>Breaking change:</b> you need to adjust your commands and scripts, i.e. the query parameter
+        <code>?foo=bar</code> is now available as <code>$PARAM_FOO</code> instead of <code>$FOO</code>. Variables which
+        you configure in the <i>Env</i> field of the action are not prefixed.</p>
+        <p><a href="https://github.com/apioo/fusio/security/advisories/GHSA-q6hg-56mm-cmcr">GHSA-q6hg-56mm-cmcr</a></p>
+    </li>
+    <li>
+        <b>Privilege escalation through scope assignment (high)</b>
+        <p>An account with a limited backend scope, i.e. <code>backend.user</code>, was able to assign itself the full
+        <code>backend</code> scope. When you update a user or create or update a role, you can now only assign scopes
+        which are also assigned to your own account. Other scopes are ignored.</p>
+        <p><a href="https://github.com/apioo/fusio/security/advisories/GHSA-c4xp-h4p3-xxqm">GHSA-c4xp-h4p3-xxqm</a></p>
+    </li>
+    <li>
+        <b>Webhook subscriptions to backend events (high)</b>
+        <p>A consumer user was able to subscribe a webhook to internal backend events, whose payloads can contain
+        sensitive data like connection credentials or password hashes. Consumers can now only subscribe to active events
+        of their own category.</p>
+        <p>The update does not remove existing subscriptions. Please check your webhooks, and in case you find a
+        subscription of a consumer to a backend event (those start with <code>fusio.</code>), delete it and change the
+        affected credentials.</p>
+        <p><a href="https://github.com/apioo/fusio/security/advisories/GHSA-435x-h3rg-7rh7">GHSA-435x-h3rg-7rh7</a></p>
+    </li>
+    <li>
+        <b>Token leak through the identity login redirect (high)</b>
+        <p>A crafted <code>redirect_uri</code> could pass the host check of the identity login and send the access and
+        refresh token of a user to an attacker. You are affected if you have configured an identity provider. Redirect
+        URLs are now validated more strictly, both at the identity login and at the OAuth2 authorization endpoint. Note
+        that if your app URL uses <code>https</code>, the identity login now also requires an <code>https</code>
+        redirect URL.</p>
+        <p><a href="https://github.com/apioo/fusio/security/advisories/GHSA-2cfr-r55x-65c8">GHSA-2cfr-r55x-65c8</a></p>
+    </li>
+    <li>
+        <b>Disabled or deleted users kept access (medium)</b>
+        <p>Access tokens of a disabled or deleted user were still accepted, and such a user was able to re-activate the
+        account through the password reset. Now only tokens of active users are accepted, and a password reset is only
+        possible for active users.</p>
+        <p><a href="https://github.com/apioo/fusio/security/advisories/GHSA-ch54-mpgq-82vh">GHSA-ch54-mpgq-82vh</a></p>
+    </li>
+</ul>
+
+<h2>Bug fixes</h2>
+
+<ul>
+    <li>
+        <b>Endpoints ending in index.php <a href="https://github.com/apioo/fusio/issues/694">#694</a></b>
+        <p>Fusio removed <code>index.php</code> from every position of the request path, so i.e. a proxy operation was
+        not able to forward a request to <code>/foo/index.php</code>. Now it is only removed if it is the front
+        controller at the start of the path.</p>
+    </li>
+</ul>
+
+<h2>How to update</h2>
+
+<p>Update your installation to Fusio 7.3.1. If you manage your dependencies through composer, run
+<code>composer update</code> and make sure that you get at least <code>fusio/impl</code> 8.10.8 and, if you use it,
+<code>fusio/adapter-cli</code> 6.2.1.</p>
+
+<p>Many thanks to the security researchers who reported these issues to us:
+<a href="https://github.com/JAELEE1234">JAELEE1234</a>,
+<a href="https://github.com/carfeii">carfeii</a>,
+<a href="https://github.com/ucsurf">ucsurf</a>,
+<a href="https://github.com/Liam-G">Liam Giannini</a> and
+<a href="https://github.com/adam-palmer1">Adam Palmer</a> (CWA Security).</p>
+
+<p>If you want to provide some feedback take a look at our GitHub <a href="https://github.com/apioo/fusio/discussions">discussions</a> or
+<a href="https://github.com/apioo/fusio/issues">issues</a> page.</p>
+
+<p>Best regards<br>
+Christoph</p>
+
+]]></content>
+    </entry>
+    <entry>
         <title>Fusio 7.3 released</title>
         <updated>2026-12-12T09:45:00Z</updated>
         <summary>
