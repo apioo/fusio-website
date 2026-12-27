@@ -1,0 +1,4 @@
+Contact: mailto:christoph.kappestein@gmail.com
+Expires: 2028-01-01T23:59:00Z
+Preferred-Languages: de, en
+Canonical: https://www.fusio-project.org/security.txt
